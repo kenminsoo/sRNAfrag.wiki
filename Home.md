@@ -5,5 +5,19 @@ A pipeline to analyze small RNA fragmentation from small RNA sequencing data & a
 ## Usage — sRNAfrag, sRNA fragmentation Pipeline
 For installation please see the [main page.](https://github.com/kenminsoo/sRNAfrag). 
 1. FAQ
+2. Case Study 1 — Exosomal Small RNA-seq
 
 ## Usage - sRNAfrag, Scripts to work with GTF files
+1. Example Use Cases
+2. alias_work.py - To work with chromosomal **aliases**
+3. gtf_descriptors.py - To **describe** annotation files, i.e. the number of times certain attributes appear
+4. gtf_generation.py - To **create** new annotation files from sequences and GTF files
+5. gtf_modifiers.py - To **modify** existing gtf files, i.e. changing keys, adding parent-child relationships
+6. gtf_groundtruth.py - To generate a **ground truth** dataset of different levels of mismatching of sequences
+7. conversion_tools.py - To **convert** files to and from GTF, fasta, and more.
+
+
+## Contact
+Please feel free to contact me:
+Ken Nakatsu
+knakats@emory.edu
