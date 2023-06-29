@@ -1,6 +1,6 @@
 # Welcome to the sRNAfrag Wiki!
 
-A pipeline to analyze small RNA fragmentation from small RNA sequencing data & a set of tools to work with GTF files specifically in the context of small RNAs. 
+sRNAfrag is a pipeline to analyze small RNA fragmentation from small RNA sequencing data. It is packaged with a set of tools to work with GTF files specifically in the context of small RNAs. 
 
 ## Usage — sRNAfrag, sRNA fragmentation Pipeline
 For installation please see the [main page.](https://github.com/kenminsoo/sRNAfrag). 
