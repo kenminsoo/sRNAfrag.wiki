@@ -7,7 +7,7 @@ For installation please see the [main page.](https://github.com/kenminsoo/sRNAfr
 1. FAQ
 2. Case Study 1 — Exosomal Small RNA-seq
 
-## Usage - sRNAfrag, Scripts to work with GTF files
+## Usage - sRNAscripts, Scripts to work with GTF files
 1. Example Use Cases
 2. alias_work.py - To work with chromosomal **aliases**
 3. gtf_descriptors.py - To **describe** annotation files, i.e. the number of times certain attributes appear
