@@ -4,9 +4,9 @@ I was motivated to make this script after finding out that there are many versio
 
 Usage: python alias_work.py function arguments
 
-## Commands
+# Commands
 
-### `ref_combine`
+## `ref_combine`
 
 Combine reference genomes.
 
@@ -24,7 +24,7 @@ python alias_work.py ref_combine fast1.fa fasta2.fa fasta3.fa alias.tsv
 
 ---
 
-### `gtf_naming_stan`
+## `gtf_naming_stan`
 
 Standardize GTF (Gene Transfer Format) chromosome names when different aliases are used.
 
@@ -40,7 +40,7 @@ python alias_work.py gtf_naming_stan fasta1.fa alias.tsv fasta2.fa
 
 ---
 
-### `ref_chr_select`
+## `ref_chr_select`
 
 Filter a reference genome based on a list of desired chromosomes.
 
@@ -58,7 +58,7 @@ To obtain a list of chromosomes from a reference genome, see fasta_chr_extract.
 
 ---
 
-### `gtf_chr_select`
+## `gtf_chr_select`
 
 Filter a GTF file based on a list of desired chromosomes.
 
@@ -74,7 +74,7 @@ python alias_work.py gtf_chr_select gtf1.gtf gtf2.gtf --chr_list=[chr1,chr2,chr3
 
 ---
 
-### `bam_chr_extract`
+## `bam_chr_extract`
 
 Extract chromosome names from a BAM file.
 
@@ -94,7 +94,7 @@ Will print out to the console a list of chromosomes from the bam file.
 
 ---
 
-### `fasta_chr_extract`
+## `fasta_chr_extract`
 
 ### Parameters:
 - `fasta` (str): The fasta file to extract chromsomes from
