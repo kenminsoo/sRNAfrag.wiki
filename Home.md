@@ -21,3 +21,7 @@ For installation please see the [main page.](https://github.com/kenminsoo/sRNAfr
 Please feel free to contact me:
 Ken Nakatsu
 knakats@emory.edu
+
+Please include sRNAfrag in the title.
+
+Feel free to request annotation file generation requests.
