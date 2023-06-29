@@ -4,7 +4,7 @@ A pipeline to analyze small RNA fragmentation from small RNA sequencing data & a
 
 ## Usage — sRNAfrag, sRNA fragmentation Pipeline
 For installation please see the [main page.](https://github.com/kenminsoo/sRNAfrag). 
-1. FAQ
+1. [FAQ](https://github.com/kenminsoo/sRNAfrag/wiki/sRNAfrag:-FAQ)
 2. Case Study 1 — Exosomal Small RNA-seq
 
 ## Usage - sRNAscripts, Scripts to work with GTF files
