@@ -25,3 +25,7 @@ Yes. One of the preprocessing measures deduplicates sequences to output a new GT
 
 We use the Fire python package to offer command line support for all python functions. https://google.github.io/python-fire/guide/. 
 For more information, please check out the other parts of our wiki. 
+
+## 5. "What defines an alias?"
+
+In this context, an alias is a sequence that has two IDs associated with it. 
