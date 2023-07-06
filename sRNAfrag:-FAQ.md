@@ -34,8 +34,8 @@ In this context, an alias is a sequence that has two IDs associated with it.
 
 a) Implementation
 
-   i) Firstly, quality checking is done on the first million reads, instead of the whole file.
+\t i) Firstly, quality checking is done on the first million reads, instead of the whole file.
 
-   ii) We take only the first 101 alignments in the out-of-space module.
+\t ii) We take only the first 101 alignments in the out-of-space module.
 
 b)
