@@ -33,6 +33,9 @@ In this context, an alias is a sequence that has two IDs associated with it.
 ## 6. "Can you give us some idea about the assumptions that are made behind this pipeline? What are some shortcuts taken that might not be the best practice?"
 
 a) Implementation
+
    i) Firstly, quality checking is done on the first million reads, instead of the whole file.
+
    ii) We take only the first 101 alignments in the out-of-space module.
+
 b)
