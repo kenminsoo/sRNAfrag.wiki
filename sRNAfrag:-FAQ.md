@@ -29,3 +29,7 @@ For more information, please check out the other parts of our wiki.
 ## 5. "What defines an alias?"
 
 In this context, an alias is a sequence that has two IDs associated with it. 
+
+## 6. "Can this pipeline be used for something other than rRNA, snRNA, or snoRNAs?" 
+
+Absolutely! Recently papers have begun to investigate fragmentation of introns and even lncRNAs. While the pipeline will certainly run slower, I believe that it can work. It is not tested. If functionality is not maintained on these RNAs, I will adjust the pipeline to fix the error. Please submit an issue with the exact error and I will investigate. 
