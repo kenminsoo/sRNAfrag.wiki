@@ -32,4 +32,4 @@ In this context, an alias is a sequence that has two IDs associated with it.
 
 ## 6. "Can this pipeline be used for something other than rRNA, snRNA, or snoRNAs?" 
 
-Absolutely! Recently papers have begun to investigate fragmentation of introns and even lncRNAs. While the pipeline will certainly run slower, I believe that it can work. It is not tested. If functionality is not maintained on these RNAs, I will adjust the pipeline to fix the error. Please submit an issue with the exact error and I will investigate. 
+Absolutely! Recently papers have begun to investigate fragmentation of introns and even lncRNAs. While the pipeline will certainly run slower, I believe that it can work. It is not tested. If functionality is not maintained on these RNAs, I will adjust the pipeline to fix the error. Please submit an issue with the exact error and I will investigate. The primary error that I solved was that FeatureCounts cannot take in so many fragments. So instead, I divided them into n/8000 subgroups, and then annotate each set of fragments individually. 
