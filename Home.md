@@ -11,7 +11,7 @@ For installation please see the [main page.](https://github.com/kenminsoo/sRNAfr
 4. [Minimal Tutorial](https://github.com/kenminsoo/sRNAfrag/wiki/Minimal-Tutorial) — Mini tutorial to get users started on the most basic usage on a small public dataset.
 
 ## Usage - sRNAscripts, Scripts to work with GTF files
-1. Example Use Cases
+1. [Example Use Cases](https://github.com/kenminsoo/sRNAfrag/wiki/Example-Use-Cases) - Example including below scripts.
 2. [alias_work.py](https://github.com/kenminsoo/sRNAfrag/wiki/alias_work.py) - To work with chromosomal **aliases**
 3. [gtf_descriptors.py](https://github.com/kenminsoo/sRNAfrag/wiki/conversion_tools.py) - To **describe** annotation files, i.e. the number of times certain attributes appear
 4. [gtf_generation.py](https://github.com/kenminsoo/sRNAfrag/wiki/gtf_generation.py) - To **create** new annotation files from sequences and GTF files
