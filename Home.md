@@ -27,6 +27,6 @@ Ken Nakatsu
 
 knakats@emory.edu
 
-Please include sRNAfrag in the title.
+If you have any questions regarding the wiki, choices, or issues. Please include sRNAfrag in the title.
 
 Feel free to request annotation file generation requests.
