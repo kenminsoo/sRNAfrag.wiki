@@ -7,7 +7,8 @@ sRNAfrag is a pipeline to analyze small RNA fragmentation from small RNA sequenc
 For installation please see the [main page.](https://github.com/kenminsoo/sRNAfrag). 
 1. [FAQ](https://github.com/kenminsoo/sRNAfrag/wiki/sRNAfrag:-FAQ) - For some common problems I came across during development.
 2. [Scripts](https://github.com/kenminsoo/sRNAfrag/wiki/sRNAfrag-Related-Scripts) - For the scripts that can be used to process sRNAfrag outputs.
-3. Reproduce Results — Reproduce results from our paper. 
+3. Reproduce Results — Reproduce results from our paper.
+4. Minimal Tutorial — Mini tutorial to get users started on the most basic usage on a small public dataset.
 
 ## Usage - sRNAscripts, Scripts to work with GTF files
 1. Example Use Cases
