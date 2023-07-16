@@ -22,5 +22,28 @@ Compare merged counts datasets between multiple runs to detect if there are clus
 - csv file that depicts merged clusters that share fragments between datasets
 - heatmap showing overlapping fragments between runs
 
-## ``
- 
+### Usage:
+```
+cd scripts
+python analyze_srnafrag.py '{"human1":"/home/usr/data/merged_counts.csv", "human2":"/home/usr/data/run2/merged_counts.csv"}' comp_1.csv
+```
+
+
+## `compare_merged_hamming`
+
+Compare merged counts datasets between multiples runs within a certain hamming distance. Note that it is slow as it loops as opposed to using license plates & pandas, which is much faster and is utilized in `compare_merged`.
+
+### Parameters:
+- `dictionary_of_counts` (dict): input as argument with format, '{"run_name": "full_path_to_merged_counts", ...}'
+- `output` (str): output name, add suffix ".csv"
+- `hamming_max` (int): max hamming distance acceptable. 
+
+### Output:
+- csv file that depicts merged clusters that share fragments between datasets
+- heatmap showing overlapping fragments between runs
+
+### Usage:
+```
+cd scripts
+python analyze_srnafrag.py '{"human1":"/home/usr/data/merged_counts.csv", "human2":"/home/usr/data/run2/merged_counts.csv"}' comp_1.csv 3
+```
