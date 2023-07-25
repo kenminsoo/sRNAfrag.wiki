@@ -1,6 +1,6 @@
 # Overview
 
-Running sRNAfrag on an HPC allows for users to run it on a large number of samples. In this example, I will run sRNAfrag on >200 small RNA-seq samples.
+Running sRNAfrag on an HPC allows for users to run it on a large number of samples. In this example, I will ran sRNAfrag on >200 small RNA-seq samples.
 
 1. Load modules, and clone the github repo and install.
 
