@@ -12,12 +12,11 @@ For installation please see the [main page.](https://github.com/kenminsoo/sRNAfr
 
 ## Usage - sRNAscripts, Scripts to work with GTF files
 1. [alias_work.py](https://github.com/kenminsoo/sRNAfrag/wiki/alias_work.py) - To work with chromosomal **aliases**
-2. [conversion_tools.py](https://github.com/kenminsoo/sRNAfrag/wiki/conversion_tools.py) - To **describe** annotation files, i.e. the number of times certain attributes appear
+2. [conversion_tools.py](https://github.com/kenminsoo/sRNAfrag/wiki/conversion_tools.py) - To **convert** files to and from GTF, fasta, and more.
 3. [gtf_generation.py](https://github.com/kenminsoo/sRNAfrag/wiki/gtf_generation.py) - To **create** new annotation files from sequences and GTF files
 4. [gtf_modifiers.py](https://github.com/kenminsoo/sRNAfrag/wiki/gtf_modifiers.py) - To **modify** existing gtf files, i.e. changing keys, adding parent-child relationships
 5. [gtf_groundtruth.py](https://github.com/kenminsoo/sRNAfrag/wiki/gtf_groundtruth.py) - To generate a **ground truth** dataset of different levels of mismatching of sequences
-6. [conversion_tools.py](https://github.com/kenminsoo/sRNAfrag/wiki/conversion_tools.py) - To **convert** files to and from GTF, fasta, and more.
-
+6. [gtf_descriptors.py](https://github.com/kenminsoo/sRNAfrag/wiki/gtf_descriptors.py) - To **describe** annotation files, i.e. the number of times certain attributes appear
 
 ## Contact
 Please feel free to contact me:
