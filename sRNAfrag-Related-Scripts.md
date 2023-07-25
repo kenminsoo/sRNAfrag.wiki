@@ -10,6 +10,31 @@ Functions that are available will continually be updated with different function
 
 # Functions
 
+## `rna_fold`
+
+rna_fold(merged_id, gtf, ref, filtered, cluster_tab, out_dir)
+
+Ensure that ViennaRNA is added to your path before running this command. This will table a merged_id (from the merged_counts.csv file) and will output all secondary structure locations where the fragment could have originated from. 
+
+### Parameters:
+- `merged_id` (str): path to merged id from the merged_counts.csv file.
+- `gtf` (str): filtered gtf used with the pipeline (from your fragments of interest)
+- `ref` (str): path to annotated_ref_table.csv file. 
+- `filtered` (str): path to filtered_corrected_counts.csv. 
+- `cluster_tab` (str): path to cluster_peak_relationship_table.csv
+- `out_dir` (str): out directory to output secondary structures with source transcript location. 
+
+### Output:
+- RNAfold images of all fragment points of originations.
+
+* The directory is specified because of the case where there are multiple sources. 
+
+### Usage:
+```
+cd scripts
+python analyze_srnafrag.py '{"human1":"/home/usr/data/merged_counts.csv", "human2":"/home/usr/data/run2/merged_counts.csv"}' comp_1.csv
+```
+
 ## `compare_merged`
 
 Compare merged counts datasets between multiple runs to detect if there are clusters that exist in compared datasets. Users can expect one to many relationships. Handling can be done by grouping by one merged ID, and combining the counts in R or Python.
