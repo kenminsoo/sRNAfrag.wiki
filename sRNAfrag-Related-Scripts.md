@@ -12,8 +12,6 @@ Functions that are available will continually be updated with different function
 
 ## `rna_fold`
 
-rna_fold(merged_id, gtf, ref, filtered, cluster_tab, out_dir)
-
 Ensure that ViennaRNA is added to your path before running this command. This will table a merged_id (from the merged_counts.csv file) and will output all secondary structure locations where the fragment could have originated from. 
 
 ### Parameters:
@@ -32,7 +30,7 @@ Ensure that ViennaRNA is added to your path before running this command. This wi
 ### Usage:
 ```
 cd scripts
-python analyze_srnafrag.py '{"human1":"/home/usr/data/merged_counts.csv", "human2":"/home/usr/data/run2/merged_counts.csv"}' comp_1.csv
+python analyze_srnafrag.py rna_fold merged_1 gtf_filtered.gtf annotated_ref_table.csv filtered_corrected_counts.csv cluster_peak_relationship.csv out/dir/location
 ```
 
 ## `compare_merged`
@@ -50,7 +48,7 @@ Compare merged counts datasets between multiple runs to detect if there are clus
 ### Usage:
 ```
 cd scripts
-python analyze_srnafrag.py '{"human1":"/home/usr/data/merged_counts.csv", "human2":"/home/usr/data/run2/merged_counts.csv"}' comp_1.csv
+python analyze_srnafrag.py compare_merged '{"human1":"/home/usr/data/merged_counts.csv", "human2":"/home/usr/data/run2/merged_counts.csv"}' comp_1.csv
 ```
 
 
@@ -70,5 +68,5 @@ Compare merged counts datasets between multiples runs within a certain hamming d
 ### Usage:
 ```
 cd scripts
-python analyze_srnafrag.py '{"human1":"/home/usr/data/merged_counts.csv", "human2":"/home/usr/data/run2/merged_counts.csv"}' comp_1.csv 3
+python analyze_srnafrag.py compare_merged_hamming '{"human1":"/home/usr/data/merged_counts.csv", "human2":"/home/usr/data/run2/merged_counts.csv"}' comp_1.csv 3
 ```
