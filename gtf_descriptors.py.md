@@ -2,7 +2,7 @@
 
 Describe gtf files
 
-## 2) gtf_descriptors.py - to describe annotation files, i.e. the number of times certain attributes appear
+## gtf_descriptors.py - to describe annotation files, i.e. the number of times certain attributes appear
 
 ### `compare_sequence`
 
