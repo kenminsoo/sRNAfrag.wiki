@@ -133,3 +133,22 @@ Converts a fasta file to a two column tsv file with read name and sequence.
 ```
 python conversion_tools.py fasta_to_tsv fasta output header_name
 ```
+
+### `tsv_to_fasta`
+,,,, , ):
+
+Converts a fasta file to a two column tsv file with read name and sequence. 
+
+### Parameters:
+- `tsv` (str): Path to input tsv file.
+- `output` (str): Path to output generated fasta file.
+- `key_col` (str): The column in tsv file to set as fasta read name.
+- `seq_col` (str): The column in tsv file that has sequence information.
+- `delim = "\t"` (str): delim.
+- `skip = 1` (int): number of lines to skip (default is just the header)
+
+
+### Usage:
+```
+python conversion_tools.py fasta_to_tsv fasta output header_name
+```
