@@ -20,3 +20,17 @@ Purpose: The purpose of the miRNA benchmark was to show that peak calling can ac
 
 ## Conserved Fragments
 
+Purpose: Showing the utility of the license plating method proposed by the authors of MINTMap. 
+
+1. Download all samples for species from paper links.
+2. Process all with pipeline, according to default settings.
+3. Run the following command, except replace the human1, human2, with species name and associate these keys with the proper merged_counts.csv file. 
+```
+python analyze_srnafrag.py compare_merged_hamming '{"human1":"/home/usr/data/merged_counts.csv", "human2":"/home/usr/data/run2/merged_counts.csv"}' comp_1.csv 3
+```
+4. This should produce a heatmap and a table of merged_ids that are conserved. 
+5. To obtain MFE secondary structures, run the following command. It will automatically highlight portion of the source transcript that the fragment originated from.
+
+```
+
+```
