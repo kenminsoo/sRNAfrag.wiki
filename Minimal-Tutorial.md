@@ -33,3 +33,12 @@ bowtie-build hg38.fa hg38_index // add path to the config file
 ```
 python sRNA_fragment.py
 ```
+
+* TIP: Keep the working directory the first time you run sRNAfrag if you are processing reads. Then
+```
+cd working
+mkdir ../processed
+mv *.fastq.gz ../processed
+```
+
+This will prevent the need to rerun all modules again, and will speed up your analysis time. 
