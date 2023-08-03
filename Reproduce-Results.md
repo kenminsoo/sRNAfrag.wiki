@@ -5,7 +5,7 @@ The results presented in the paper can be broken down into the following parts:
 2. Multi-species benchmark
 3. Conserved fragments
 
-We will cover two sections, the miRNA benchmark and the conserved fragments. Multi-species time benchmark is not reproducible due to system differences...
+We will cover two sections, the miRNA benchmark and the conserved fragments. Multi-species time benchmark can be done by utilizing the time class in the basics.py file.
 
 ## miRNA benchmark
 
