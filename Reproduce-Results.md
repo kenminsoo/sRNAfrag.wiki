@@ -32,5 +32,5 @@ python analyze_srnafrag.py compare_merged_hamming '{"human1":"/home/usr/data/mer
 5. To obtain MFE secondary structures, run the following command. It will automatically highlight portion of the source transcript that the fragment originated from.
 
 ```
-
+python analyze_srnafrag.py rna_fold merged_1 gtf_filtered.gtf annotated_ref_table.csv filtered_corrected_counts.csv cluster_peak_relationship.csv out/dir/location
 ```
