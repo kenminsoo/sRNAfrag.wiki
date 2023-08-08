@@ -29,7 +29,7 @@ Purpose: Showing the utility of the license plating method proposed by the autho
 python analyze_srnafrag.py compare_merged_hamming '{"human1":"/home/usr/data/merged_counts.csv", "human2":"/home/usr/data/run2/merged_counts.csv"}' comp_1.csv 3
 ```
 4. This should produce a heatmap and a table of merged_ids that are conserved. 
-5. To obtain MFE secondary structures, run the following command. It will automatically highlight portion of the source transcript that the fragment originated from.
+5. To obtain MFE secondary structures, run the following command. It will automatically highlight portion of the source transcript that the fragment originated from. *Ensure that you have ViennaRNA installed. 
 
 ```
 python analyze_srnafrag.py rna_fold merged_1 gtf_filtered.gtf annotated_ref_table.csv filtered_corrected_counts.csv cluster_peak_relationship.csv out/dir/location
