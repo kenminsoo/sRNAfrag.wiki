@@ -25,7 +25,7 @@ python gtf_modifiers.py select_column /Volumes/Extreme_SSD/Lung_smRNAseq-2021_BW
 
 But the error persists. We must standardize attributes.
 ```
-python gtf_modifiers.py standardize_attributes /Volumes/Extreme_SSD/Lung_smRNAseq-2021_BW/tRNA/seq_yrna.gtf  /Volumes/Extreme_SSD/Lung_smRNAseq-2021_BW/tRNA/seq_yrna_2.gtf '{"Name":"transcript_id", "type":"biotype"}'
+python gtf_modifiers.py standardize_attributes /Volumes/Extreme_SSD/Lung_smRNAseq-2021_BW/tRNA/seq_yrna.gtf  /Volumes/Extreme_SSD/Lung_smRNAseq-2021_BW/tRNA/seq_yrna_2.gtf '{"ID":"transcript_id", "type":"biotype"}'
 ```
 
 Great, now we should be done... But no we are not. The chromosomes are not all found! While the default command for standarizing chromosomes uses humans, I will show how it can be done for all species. First find chromsome names.
