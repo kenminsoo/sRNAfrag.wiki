@@ -5,7 +5,7 @@ sRNAfrag is a pipeline to analyze small RNA fragmentation from small RNA sequenc
 
 ## Overview
 
-Current we have __ functions documented! 
+Current we have over 55 functions documented! 
 
 ## Usage — sRNAfrag, sRNA fragmentation Pipeline
 For installation please see the [main page.](https://github.com/kenminsoo/sRNAfrag). 
