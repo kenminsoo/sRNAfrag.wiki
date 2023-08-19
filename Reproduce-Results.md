@@ -2,10 +2,30 @@
 
 The results presented in the paper can be broken down into the following parts:
 1. miRNA benchmark
-2. Multi-species benchmark
+2. MSA
 3. Conserved fragments
+4. Multi-species benchmark
 
-We will cover two sections, the miRNA benchmark and the conserved fragments. Multi-species time benchmark can be done by utilizing the time class in the basics.py file.
+## MSA
+Purpose: Show how multi-mapping events and genome duplications can be used to elucidate potentially evolutionarily conserved sequences of importance. 
+
+1. Run the pipeline and generate the counts table.
+2. Search in the ref_table file for the license plate ID and the associated merged cluster id, here we will call it X.
+3. Generate MSA
+```
+python analyze_srnafrag.py create_msa_plot gtf filtered_counts ref_table merged_id_X outdir
+```
+4. Generate summary
+```
+python analyze_srnafrag.py create_msa_summary gtf filtered_counts ref_table outdir
+```
+5. Generate summary with annotated 5' and 3' ends. 
+```
+python analyze_srnafrag.py create_msa_summary_not_end gtf filtered_counts ref_table outdir
+```
+6. In your favorite graphical editor of your choice, generate relative percentages of each proportion.
+7. Generate pie charts. 
+8. Stitch together with graphical processing software. 
 
 ## miRNA benchmark
 
@@ -34,3 +54,22 @@ python analyze_srnafrag.py compare_merged_hamming '{"human1":"/home/usr/data/mer
 ```
 python analyze_srnafrag.py rna_fold merged_1 gtf_filtered.gtf annotated_ref_table.csv filtered_corrected_counts.csv cluster_peak_relationship.csv out/dir/location
 ```
+
+## Multi-species benchmark
+In the basics module, there is a timing class with three functions. To time,
+1. Initialize the object.
+```
+timer = timing()
+```
+2. Think of it as writing down the time on a stopwatch from the time the object is called. Take time of stopwatch by:
+```
+timer.take_time("name")
+```
+3. Name it whatever you please. Outputs will be in the form of name:time, where each is a column.
+4. Place this command anywhere where the basics module is loaded.
+5. Analyze and convert data using package such as lubridate in R.
+
+
+To generate the figures about out of space maps use R and tidyverse.
+1. Str_detect for each key word... i.e. tRNA -> tRNA, miR -> miRNA, snoDB -> snoRNA, etc...
+2. Count proportions. 
