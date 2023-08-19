@@ -10,6 +10,117 @@ Functions that are available will continually be updated with different function
 
 # Functions
 
+## `create_msa_summary_not_end`
+
+Generates a summary of multiple sequence alignment (MSA) that includes information on the 3' and 5' ends of small RNA fragments, and represents the results in a pie chart.
+
+### Parameters:
+- `gtf` (str): Path to the GTF file containing gene annotations.
+- `filtered_counts` (str): Path to the CSV file containing filtered counts of fragments.
+- `ref_table` (str): Path to the reference table containing fragment information.
+- `outdir` (str): Path to the directory where the output files will be saved.
+
+### Output:
+- A pie chart (`piechat.jpeg`) saved in the specified output directory, depicting the classification of fragments based on their alignment characteristics.
+- A CSV file (`3p5p_labeled.csv`) saved in the specified output directory, containing a summary of the merged fragments and their types.
+
+### Usage:
+After entering the directory containing the necessary scripts, you can execute the function using the following command line syntax:
+
+```bash
+python analyze_srnafrag.py create_msa_summary_not_end "/path/to/gtf_file.gtf" "/path/to/filtered_counts.csv" "/path/to/ref_table.csv" "/path/to/output/directory"
+```
+
+This function primarily analyzes small RNA fragments in next-generation sequencing data, and its output provides insights into the characteristics of these fragments, such as whether they align at the 3' or 5' ends. By interpreting the GTF file and other input data, it calculates various metrics and visualizes them in a concise summary.
+
+## `create_msa_summary`
+
+Generate summary plots for isoforms in the provided dataset. It visualizes the most consistent/highest counted fragments at 3p and 5p ends, and organizes the data into a pie chart. Additionally, it generates a CSV file containing labeled information.
+
+### Parameters:
+- `gtf` (str): Path to the input GTF file containing gene annotations.
+- `filtered_counts` (str): Path to the filtered counts file.
+- `ref_table` (str): Path to the reference table containing the unique and original IDs of the fragments.
+- `outdir` (str): Output directory where the generated plots and CSV file will be saved.
+
+### Output:
+- A pie chart saved as a JPEG file that illustrates the distribution of the types of isoforms in the data.
+- A CSV file (`3p5p_labeled.csv`) that lists the merged IDs with corresponding labels for each isoform type.
+
+### Usage:
+Run the function from the command line as part of the `analyze_srnafrag.py` script. Navigate to the directory containing the script, and use the following command:
+
+```
+python analyze_srnafrag.py create_msa_summary "/path/to/gtf_file" "/path/to/filtered_counts" "/path/to/ref_table" "/path/to/output_directory"
+```
+
+This function is used for summarizing and visualizing the multiple sequence alignments (MSAs) of isoforms in next-generation sequencing data, and it helps in understanding the distribution of cleavage.
+
+## `create_msa_plot`
+
+Create a multiple sequence alignment (MSA) plot for given small RNA fragments using data from GTF files, filtered counts, and reference tables. The function identifies the sources and fragments, builds temporary FASTA files, and then generates an MSA visualization using the MsaViz library.
+
+### Parameters:
+- `gtf` (str): Path to the GTF file containing information about transcripts and their sequences.
+- `filtered_counts` (str): Path to the CSV file containing filtered counts and source data.
+- `ref_table` (str): Path to the CSV file containing reference table data.
+- `merged_id` (str): Identifier for merged fragments.
+- `outdir` (str): Output directory for the resulting PNG images of the MSA plots.
+
+### Output:
+- PNG images of MSA plots depicting the alignment of fragments, stored in the specified output directory.
+
+### Usage:
+In the command line, within the `scripts` directory, use the following syntax:
+```bash
+python analyze_srnafrag.py create_msa_plot "/path/to/gtf_file.gtf" "/path/to/filtered_counts.csv" "/path/to/ref_table.csv" "merged_id_value" "output/directory/path"
+```
+
+Note: This utilizes the MsaViz library to create the visualization and thus requires it to be installed in your environment. The temporary FASTA files used for visualization are removed after processing.
+
+## `cpm_norm`
+
+Performs normalization of merged counts data to Counts Per Million (CPM). This function reads the merged counts and number of reads from given files, and then applies a normalization step based on the total number of reads in each sample. The normalized data is saved to a CSV file.
+
+### Parameters:
+- `merged_counts` (str): Path to the merged counts file.
+- `num_reads` (str): Path to the file containing the number of reads for each sample. (num_reads_bam.csv from pipeline output)
+- `outname` (str): Output file name for the normalized data.
+
+### Output:
+- A CSV file containing the CPM normalized merged counts.
+
+### Usage:
+In the command line, within the `scripts` directory, use the following syntax:
+
+```
+python analyze_srnafrag.py cpm_norm "/path/to/merged_counts.csv" "/path/to/num_reads.csv" "output_file_name.csv"
+```
+
+## `generate_merged_fragments_ratio_norm`
+
+Generates a normalized ratio of merged fragments in relation to miRNA controls. This function reads both miRNA counts and merged counts files, calculates normalization factors, and then applies these to the merged counts to create a new table with the normalized data.
+
+### Parameters:
+- `mir_counts` (str): Path to the miRNA counts file.
+- `merged_counts` (str): Path to the merged counts file.
+- `outname` (str): Output file name for the normalized data.
+- `remove_part` (bool, optional): If `True`, a specified query is removed from the sample name; Default is `False`.
+- `query` (str, optional): The string to be removed from the sample name if `remove_part` is `True`; Default is an empty string.
+
+### Output:
+- A CSV file with the normalized merged fragments, considering the given miRNA controls.
+
+### Usage:
+In the command line, within the `scripts` directory, use the following syntax:
+```
+python analyze_srnafrag.py generate_merged_fragments_ratio_norm "/path/to/mir_counts.csv" "/path/to/merged_counts.csv" "output_file_name.csv"
+```
+If you want to use the optional parameters `remove_part` and `query`, include them in the command:
+```
+python analyze_srnafrag.py generate_merged_fragments_ratio_norm "/path/to/mir_counts.csv" "/path/to/merged_counts.csv" "output_file_name.csv" True "query_string"
+```
+
 ## `generate_mirna_controls_hsa`
 
 Generates miRNA controls using AASRA counting for human samples. The function first copies necessary files into the sample directory and checks if any samples are compressed (in gzip format). If they are, they are decompressed. Then, it applies AASRA for processing the reads, followed by featureCounts to generate the miRNA control data.
@@ -182,3 +293,68 @@ Compare merged counts datasets between multiples runs within a certain hamming d
 cd scripts
 python analyze_srnafrag.py compare_merged_hamming '{"human1":"/home/usr/data/merged_counts.csv", "human2":"/home/usr/data/run2/merged_counts.csv"}' comp_1.csv 3
 ```
+
+# For Comparisons and Experiments
+
+
+## `inner_plot_fragment_ratio_norm`
+
+This function analyzes the normalized fragment ratio data, divides it into two groups, and calculates the mean values for each fragment. It utilizes the Wilcoxon rank-sum test to determine the statistical differences between the two groups and applies FDR correction. The results are compiled into a DataFrame and exported as a CSV file.
+
+### Parameters:
+- `norm_table` (str): Path to the normalized table CSV file containing the fragment data.
+- `sample_sheet` (str): Path to the sample sheet CSV file that includes sample information.
+- `out_name` (str): Output file name for the analyzed CSV file.
+- `group1` (str): The identifier for the first group in the sample sheet.
+- `group2` (str): The identifier for the second group in the sample sheet.
+
+### Output:
+- A CSV file containing the analyzed results with columns for fragment ID, mean values for both groups, p-values from the Wilcoxon rank-sum test, and FDR (false discovery rate) corrected p-values.
+
+### Usage:
+In the command line, within the `scripts` directory, use the following syntax:
+```bash
+python analyze_srnafrag.py inner_plot_fragment_ratio_norm "/path/to/norm_table.csv" "/path/to/sample_sheet.csv" "output_file_name.csv" "group1_name" "group2_name"
+```
+
+Note: The function assumes specific data structure in the provided normalized table and sample sheet. Ensure that the input files follow the expected format, and that necessary packages such as Pandas and SciPy are installed in your environment.
+
+## `generate_blank_sample_sheet`
+
+Generates a blank sample sheet based on the structure of a normalized table. The function reads the column names from the provided table, excluding specific columns (`new_id`, `original_id_set`, `outside_maps`), and writes them to a new CSV file with a blank `info` column.
+
+### Parameters:
+- `norm_table` (str): Path to the normalized table CSV file.
+- `outname` (str): Output file name for the blank sample sheet, with a ".csv" extension.
+
+### Output:
+- A CSV file containing the blank sample sheet with columns `sample` and `info`, with the `info` column left blank.
+
+### Usage:
+In the command line, within the `scripts` directory, use the following syntax:
+
+```
+python analyze_srnafrag.py generate_blank_sample_sheet "/path/to/norm_table.csv" "output_file_name.csv"
+```
+
+## `generate_joined_sample_sheet`
+
+Joins a normalized table with a sample sheet based on specified columns, and writes the result to a new CSV file. The function iterates through the samples in the normalized table and matches them with corresponding entries in the sample sheet, joining the relevant information into a new output file.
+
+### Parameters:
+- `norm_table` (str): Path to the normalized table CSV file.
+- `sample_sheet` (str): Path to the sample sheet CSV file containing sample information.
+- `colname` (str): Name of the column in the sample sheet containing the attributes to join.
+- `sampcol` (str): Name of the column in the sample sheet containing the sample identifiers to match with the normalized table.
+- `outname` (str): Output file name for the joined sample sheet, with a ".csv" extension.
+
+### Output:
+- A CSV file containing the joined sample sheet with columns `sample` and `info`.
+
+### Usage:
+In the command line, within the `scripts` directory, use the following syntax:
+```bash
+python analyze_srnafrag.py generate_joined_sample_sheet "/path/to/norm_table.csv" "/path/to/sample_sheet.csv" "colname" "sampcol" "output_file_name.csv"
+```
+
+Note: Ensure that the specified paths to the normalized table and sample sheet are correct, and that the column names specified are present in the corresponding CSV files. The function expects specific columns to be excluded in the normalized table (`new_id`, `original_id_set`, `outside_maps`), so the input files must adhere to this structure. 
