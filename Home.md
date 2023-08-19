@@ -33,3 +33,6 @@ knakats@emory.edu
 If you have any questions regarding the wiki, choices, or issues. Please include sRNAfrag in the title.
 
 Feel free to request annotation file generation requests.
+
+## Table Info
+![sRNA_tables](https://github.com/kenminsoo/sRNAfrag/assets/109522307/7d8af672-4139-469c-9284-f59e0349a32c)
