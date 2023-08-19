@@ -17,6 +17,7 @@ For installation please see the [main page.](https://github.com/kenminsoo/sRNAfr
 4. [gtf_modifiers.py](https://github.com/kenminsoo/sRNAfrag/wiki/gtf_modifiers.py) - To **modify** existing gtf files, i.e. changing keys, adding parent-child relationships
 5. [gtf_groundtruth.py](https://github.com/kenminsoo/sRNAfrag/wiki/gtf_groundtruth.py) - To generate a **ground truth** dataset of different levels of mismatching of sequences
 6. [gtf_descriptors.py](https://github.com/kenminsoo/sRNAfrag/wiki/gtf_descriptors.py) - To **describe** annotation files, i.e. the number of times certain attributes appear
+7. [Use Cases](https://github.com/kenminsoo/sRNAfrag/wiki/Tool-Use-Cases) - How these scripts can be used to parse annotations.
 
 ## Contact
 Please feel free to contact me:
