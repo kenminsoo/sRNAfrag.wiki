@@ -10,6 +10,12 @@ Functions that are available will continually be updated with different function
 
 # Functions
 
+## `run_wgcna`
+
+Runs weighted gene coexpression analysis on specified tables. 
+
+`pip install PyWGCNA`
+
 ## `create_msa_summary_not_end`
 
 Generates a summary of multiple sequence alignment (MSA) that includes information on the 3' and 5' ends of small RNA fragments, and represents the results in a pie chart.
