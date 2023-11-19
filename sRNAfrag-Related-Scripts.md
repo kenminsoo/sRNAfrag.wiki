@@ -10,6 +10,44 @@ Functions that are available will continually be updated with different function
 
 # Functions
 
+## `add_nucleotide_list_n`
+
+The add_nucleotide_list_n function is designed to modify sequences in a counts table by adding nucleotide sequences at both ends, based on a specified list of nucleotides and a length parameter. This modified data is then used to generate a new GTF (Gene Transfer Format) file with custom annotations for each modified sequence.
+
+### Parameters:
+- filtered_counts (str): Path to the CSV file containing the counts data with sequences.
+- residue_list (list): List of nucleotides (e.g., ['A', 'T', 'C', 'G']) to be added to the sequences.
+- length (int): Length of the nucleotide sequences to be added at each end of the original sequences.
+- output (str): Path for the output GTF file.
+
+### Output:
+- Generates a GTF file with new annotations based on the modified sequences.
+- The file contains columns typical for GTF format, including source, feature, start, end, score, strand, frame, and attributes like transcript ID and sequence information.
+
+### Usage:
+```
+```
+
+## `plot_merged_length_distribution_by_sample`
+
+The plot_merged_length_distribution_by_sample function creates a density plot showing the distribution of transcript lengths across different sample categories. It processes merged and filtered count data along with a sample sheet to categorize samples based on a specified metadata column. The function calculates the chi-square statistic for the data and adds its p-value to the plot title.
+
+### Parameters:
+- merged_id (str): The identifier used to select a specific row from the merged counts data.
+- merged_counts (str): File path to the CSV file containing merged count data.
+- filtered_counts (str): File path to the CSV file containing filtered count data.
+- sample_sheet (str): File path to the CSV file containing sample metadata.
+- meta_column (str): The column name in the sample sheet that contains metadata used for categorizing samples.
+- plot_title (str): The title to be used for the plot. It will also be used as part of the filename for the saved plot image.
+
+### Output:
+Generates and saves a density plot as a PNG file. The plot visualizes transcript length distributions across different sample categories and includes the chi-square p-value in the title.
+
+### Usage:
+``` bash
+python analyze_srnafrag.py plot_merged_length_distribution_by_sample "merged_id_value" "path/to/merged_counts.csv" "path/to/filtered_counts.csv" "path/to/sample_sheet.csv" "meta_column_name" "Plot Title"
+```
+
 ## `run_wgcna`
 
 Runs weighted gene coexpression analysis on specified tables. 
