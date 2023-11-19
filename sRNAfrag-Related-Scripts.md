@@ -10,6 +10,28 @@ Functions that are available will continually be updated with different function
 
 # Functions
 
+## `nucleotide_list_filter` (to be used directly in conjunction with `add_nucleotide_list_n`
+
+### Description
+The `nucleotide_list_filter` function filters a given CSV file (containing sequence data) to retain only those sequences that meet specific criteria based on nucleotide additions at the start and end. The function checks for sequences that have additional nucleotides of a specified length at both ends. Lines meeting this criterion are written to a new output file.
+
+### Parameters
+- `filtered_counts` (str): Path to the input CSV file with sequence data.
+- `length` (int): Length of the nucleotide sequences added at each end of the original sequences.
+- `output` (str): Path for the output CSV file where filtered data will be saved.
+
+### Output
+- Generates an output CSV file containing only those sequences that have the specified length of nucleotide additions at both ends.
+
+#### Usage
+```bash
+python analyze_srnafrag.py nucleotide_list_filter "/path/to/filtered_counts.csv" 3 "/path/to/output/file.csv"
+```
+
+#### Additional Insights
+- The function processes each line of the input file, excluding sequences that do not have the specified length of nucleotide additions at both the start and end.
+- This filtering is crucial for analyses focusing on sequences modified in specific ways, particularly in studies involving nucleotide extensions and their effects on the overall sequence properties.
+
 ## `add_nucleotide_list_n`
 
 The add_nucleotide_list_n function is designed to modify sequences in a counts table by adding nucleotide sequences at both ends, based on a specified list of nucleotides and a length parameter. This modified data is then used to generate a new GTF (Gene Transfer Format) file with custom annotations for each modified sequence.
