@@ -38,3 +38,8 @@ Feel free to request annotation file generation requests.
 
 ## Table Info
 ![sRNA_tables](https://github.com/kenminsoo/sRNAfrag/assets/109522307/7d8af672-4139-469c-9284-f59e0349a32c)
+
+# Development Idea and TDL. Please Email me if you'd like to help (or if you'd like to bring this development into a cross lab group effort) :)
+* Use Neo4J to manage and query graphs
+* Do more extensive graph theory type analysis. I'll try to take a grad. level graph theory course in Fall '24, so we'll see if I can get a colab with a cool professor there.
+* make a GUI?
