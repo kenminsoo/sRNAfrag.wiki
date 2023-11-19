@@ -1,11 +1,13 @@
 # Welcome to the sRNAfrag wiki!
 ## Thank you for checking out our github repo!
 
+All code is built by Ken Nakatsu, Emory University, '25. The wiki was generated with the assistance of ChatGPT. Please email me at knakats@emory.edu or minsookatsu@gmail.com if you find any issues.
+
 sRNAfrag is a pipeline to analyze small RNA fragmentation from small RNA sequencing data. It is packaged with a set of tools to work with GTF files specifically in the context of small RNAs. 
 
 ## Overview
 
-Current we have over 55 functions documented! They generate annotations (specifically, they label copy ids in the genome such that full genome alignment can be better utilized) compare databases, and so much more!
+Current we have over 60 functions documented! They generate annotations (specifically, they label copy ids in the genome such that full genome alignment can be better utilized) compare databases, and so much more!
 
 ## Usage — sRNAfrag, sRNA fragmentation Pipeline
 For installation please see the [main page.](https://github.com/kenminsoo/sRNAfrag). 
