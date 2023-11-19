@@ -10,6 +10,32 @@ Functions that are available will continually be updated with different function
 
 # Functions
 
+## `mean_peak_dev_score` (loci variance score, mean peak deviation score)
+
+### Description
+`mean_peak_dev_score` calculates the mean peak deviation score for each merged fragment in a corrected counts table. The function identifies the closest peak for each fragment and computes a score based on the distance from this peak. It performs this calculation for both start and end positions of the fragments. The results are saved in two separate CSV files, one for start and one for end positions.
+
+### Parameters
+- `filtered_corrected_counts` (str): Path to the CSV file with filtered and corrected counts data.
+- `peak_table` (str): Path to the CSV file containing peak data.
+- `merged_counts` (str): Path to the CSV file with merged count data.
+- `output` (str): Base path for the output CSV files. The function will append `_start.csv` and `_end.csv` to this base path for the respective output files.
+
+### Output
+- Two CSV files are generated:
+  - One for start position scores (`output` + "_start.csv")
+  - One for end position scores (`output` + "_end.csv")
+- Each file contains columns for sample IDs, transcripts, mean proportions, variance in proportions, mean reads, and other relevant data.
+
+#### Usage
+```bash
+python analyze_srnafrag.py mean_peak_dev_score "/path/to/filtered_corrected_counts.csv" "/path/to/peak_table.csv" "/path/to/merged_counts.csv" "/path/to/output/base_filename"
+```
+
+### Additional Insights
+- The function is complex, involving multiple steps of data processing, including filtering, distance calculations, and proportion-based scoring.
+- It is particularly useful for genomic studies where understanding the distribution and variation of sequences relative to specific peaks is crucial. The detailed output can aid in downstream analysis and interpretation of genomic data.
+
 ## `nucleotide_list_filter` (to be used directly in conjunction with `add_nucleotide_list_n`
 
 ### Description
