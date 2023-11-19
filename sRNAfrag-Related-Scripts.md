@@ -308,7 +308,7 @@ python analyze_srnafrag.py compare_merged_hamming '{"human1":"/home/usr/data/mer
 This function analyzes the normalized fragment ratio data, divides it into two groups, and calculates the mean values for each fragment. It utilizes the Wilcoxon rank-sum test to determine the statistical differences between the two groups and applies FDR correction. The results are compiled into a DataFrame and exported as a CSV file.
 
 ### Parameters:
-- `norm_table` (str): Path to the normalized table CSV file containing the fragment data.
+- `norm_table` (str): Path to the merged count CSV file containing the fragment data.
 - `sample_sheet` (str): Path to the sample sheet CSV file that includes sample information.
 - `out_name` (str): Output file name for the analyzed CSV file.
 - `group1` (str): The identifier for the first group in the sample sheet.
@@ -330,7 +330,7 @@ Note: The function assumes specific data structure in the provided normalized ta
 Generates a blank sample sheet based on the structure of a normalized table. The function reads the column names from the provided table, excluding specific columns (`new_id`, `original_id_set`, `outside_maps`), and writes them to a new CSV file with a blank `info` column.
 
 ### Parameters:
-- `norm_table` (str): Path to the normalized table CSV file.
+- `norm_table` (str): Path to the merged count CSV file.
 - `outname` (str): Output file name for the blank sample sheet, with a ".csv" extension.
 
 ### Output:
@@ -348,7 +348,7 @@ python analyze_srnafrag.py generate_blank_sample_sheet "/path/to/norm_table.csv"
 Joins a normalized table with a sample sheet based on specified columns, and writes the result to a new CSV file. The function iterates through the samples in the normalized table and matches them with corresponding entries in the sample sheet, joining the relevant information into a new output file.
 
 ### Parameters:
-- `norm_table` (str): Path to the normalized table CSV file.
+- `norm_table` (str): Path to the merged count CSV file.
 - `sample_sheet` (str): Path to the sample sheet CSV file containing sample information.
 - `colname` (str): Name of the column in the sample sheet containing the attributes to join.
 - `sampcol` (str): Name of the column in the sample sheet containing the sample identifiers to match with the normalized table.
