@@ -43,3 +43,4 @@ Feel free to request annotation file generation requests.
 * Use Neo4J to manage and query graphs
 * Do more extensive graph theory type analysis. I'll try to take a grad. level graph theory course in Fall '24, so we'll see if I can get a colab with a cool professor there.
 * make a GUI?
+* make it more intuitive to compare across datasets
