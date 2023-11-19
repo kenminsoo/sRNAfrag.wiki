@@ -25,7 +25,8 @@ The add_nucleotide_list_n function is designed to modify sequences in a counts t
 - The file contains columns typical for GTF format, including source, feature, start, end, score, strand, frame, and attributes like transcript ID and sequence information.
 
 ### Usage:
-```
+```bash
+python analyze_srnafrag.py add_nucleotide_list_n "/path/to/filtered_counts.csv" "['A', 'T', 'C', 'G']" 3 "/path/to/output/file.gtf"
 ```
 
 ## `plot_merged_length_distribution_by_sample`
