@@ -41,6 +41,8 @@ Feel free to request annotation file generation requests.
 
 # Development Idea and TDL. Please Email me if you'd like to help (or if you'd like to bring this development into a cross lab group effort) :)
 * Use Neo4J to manage and query graphs
-* Do more extensive graph theory type analysis. I'll try to take a grad. level graph theory course in Fall '24, so we'll see if I can get a colab with a cool professor there.
-* make a GUI?
+* Do more extensive graph based analyses.
 * make it more intuitive to compare across datasets
+* Implement isoform handling.
+* Simulate isoform generation.
+* Model fitting. 
