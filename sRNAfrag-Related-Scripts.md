@@ -10,6 +10,46 @@ Functions that are available will continually be updated with different function
 
 # Functions
 
+## `count_and_cluster_with_reference`
+
+This function processes RNA sequencing data to attribute reads to both precursor and mature RNA forms based on a reference. It allows differentiation between isoform-specific counts and general counts, accommodating variations in transcript isoforms and mapping ambiguity.
+
+### Parameters:
+- `filtered_corrected_counts` (str): Path to the file containing filtered and corrected read counts.
+- `reference` (str): File path for the reference data which maps origins to potential RNA fragments.
+- `range_acceptable` (int): Acceptable range (in nucleotides) to extend beyond the reference cut points for mapping reads.
+- `outname` (str): Base name for the output files.
+- `isoform_status` (int): Set to 1 if using isoform-specific analysis, otherwise 0.
+- `divide` (str, optional): If specified, divides counts by the number of reads mapping to multiple locations. (set to anything not empty)
+
+### Outputs:
+Generates several CSV files containing the counts of reads mapped to mature and precursor RNA forms. If `isoform_status` is set to 1, isoform-specific files are also generated. Files are named based on the `outname` parameter with suffixes indicating the type of data (`_mature.csv`, `_precursor.csv`, `_mature_isoform.csv`, `_precursor_isoform.csv`).
+
+### Usage Example:
+```bash
+python analyze_srnafrag.py build_annotation_gff3 "/path/to/file.gff3" "Derives_from" "ID" "Name" "Name" "output.csv" "miRbase"
+```
+
+## `build_annotation_gff3`
+
+Processes a GFF3 file to build an annotation that relates precursor RNA forms to their mature products, adjusting names and positions based on specified parameters. Note that we expect the following edge to be drawn: Child (this points to) --derived from--> Parent (this thing). 
+
+### Parameters:
+- `gff3` (str): Path to the GFF3 file containing the annotations.
+- `this_points_to` (str): Identifier for the child annotation in the GFF3 data.
+- `this_thing` (str): Identifier for the parent annotation in the GFF3 data.
+- `this_points_to_alias` (str, optional): Alias to use for renaming child annotations in the output.
+- `this_thing_alias` (str, optional): Alias to use for renaming parent annotations in the output.
+- `outfile` (str): File name for saving the processed annotation data.
+- `type` (str, optional): Include annotation stating where this generated annotation came from i.e. predicted, miRbase, etc.
+
+### Outputs:
+Generates a CSV file that maps precursors to their mature forms, including start and end positions relative to the precursor. The file is saved with the specified `outfile` name.
+
+### Usage Example:
+```bash
+python analyze_srnafrag.py build_annotation_gff3 "/path/to/file.gff3" "Derives_from" "ID" "Name" "Name" "output_reference.csv" "miRbase"
+```
 ## `mean_peak_dev_score` (loci variance score, mean peak deviation score)
 
 ### Description
